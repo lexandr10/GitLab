@@ -1,0 +1,41 @@
+# Multi-stage: будуємо середовище в першому етапі й копіюємо мінімум у другий
+FROM python:3.11-slim AS builder
+
+
+ENV VENV=/opt/venv
+RUN python -m venv $VENV
+ENV PATH="$VENV/bin:$PATH"
+
+
+# Встановлення лише потрібних Python‑залежностей без кешу
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir torch torchvision pillow
+
+
+WORKDIR /app
+COPY export_model.py ./
+RUN python export_model.py
+
+
+# ---- Runtime stage ----
+FROM python:3.11-slim AS runtime
+
+
+# Копіюємо лише готове віртуальне середовище з пакетами
+ENV VENV=/opt/venv
+COPY --from=builder $VENV $VENV
+ENV PATH="$VENV/bin:$PATH"
+
+
+WORKDIR /app
+# Лише необхідні файли для роботи
+COPY --from=builder /app/model.pt ./
+COPY inference.py ./
+COPY samples ./samples
+
+
+# Без додаткових apt‑пакетів
+ENTRYPOINT ["python", "inference.py"]
+# Приклад запуску:
+# docker build -f Dockerfile.slim -t ml-infer:slim .
+# docker run --rm -v "$(pwd)/samples:/samples:ro" ml-infer:slim --image /samples/dog.jpg --topk 3

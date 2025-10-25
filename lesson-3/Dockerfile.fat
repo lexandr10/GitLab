@@ -1,0 +1,27 @@
+# Базовий "важкий" образ з усіма утилітами
+FROM python:3.11
+
+# (Опційно) системні пакети, які часто збільшують шар
+RUN apt-get update && apt-get install -y --no-install-recommends \
+git build-essential && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Встановлюємо залежності (великі колеса torch/torchvision)
+# Використовуємо CPU-only версію для меншого розміру
+RUN pip install --no-cache-dir torch torchvision pillow
+
+
+# Копіюємо скрипти
+COPY export_model.py inference.py ./
+
+# Копіюємо вже готову модель (генеруй локально: python export_model.py)
+COPY model.pt ./
+
+COPY samples ./samples
+
+
+ENTRYPOINT ["python", "inference.py"]
+# Приклад запуску:
+# docker build -f Dockerfile.fat -t ml-infer:fat .
+# docker run --rm -v "$(pwd)/samples:/samples:ro" ml-infer:fat --image /samples/cat.jpg --topk 3
