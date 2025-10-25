@@ -1,0 +1,7 @@
+# Приклад конфігурації змінних
+# Скопіюй цей файл як terraform.tfvars і заповни своїми значеннями
+
+aws_region  = "eu-central-1"      # AWS region
+aws_profile = "default"           # AWS CLI profile name
+cluster_name = "mlops-eks-dev"    # EKS cluster name
+
