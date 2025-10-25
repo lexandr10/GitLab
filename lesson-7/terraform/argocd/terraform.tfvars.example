@@ -1,0 +1,10 @@
+# Приклад конфігурації змінних для ArgoCD
+# Скопіюй цей файл як terraform.tfvars і заповни своїми значеннями
+
+aws_region        = "eu-central-1"    # AWS region
+aws_profile       = "default"         # AWS CLI profile name
+k8s_cluster_name  = "mlops-eks-dev"   # EKS cluster name
+kubeconfig_path   = "~/.kube/config"  # Шлях до kubeconfig
+argocd_namespace  = "infra-tools"     # Namespace для ArgoCD
+argocd_chart_version = "5.53.0"       # Версія ArgoCD Helm chart
+
