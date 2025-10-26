@@ -1,0 +1,29 @@
+# Python project
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+dist/
+build/
+*.log
+
+# Model artifacts (не коммитим локально собранные модели)
+model/*.pkl
+model/*.joblib
+best_model/
+mlruns/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Helm chart build artifacts (обычно их нет, но на всякий случай)
+charts/
+*.tgz
+
+# Docker
+*.tmp

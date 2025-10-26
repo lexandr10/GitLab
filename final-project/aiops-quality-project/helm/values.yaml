@@ -1,0 +1,45 @@
+image:
+  repository: registry.example.com/aiops/quality-service # <REPLACE_ME>
+  tag: latest # обновляется CI
+  pullPolicy: IfNotPresent
+
+
+replicaCount: 1
+
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+
+resources:  
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+
+env: {}
+# DRIFT_THRESHOLD: "0.5" # пример, если захочешь вынести в env
+
+
+podAnnotations:
+# Аннотации для Prometheus‑scrape (если нет ServiceMonitor)
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8000"
+  prometheus.io/path: "/metrics"
+
+
+serviceMonitor:
+  enabled: true
+  interval: 15s
+  scrapeTimeout: 10s
+  additionalLabels: {}
+
+
+nodeSelector: {}
+tolerations: []
+affinity: {}  

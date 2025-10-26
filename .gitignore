@@ -1,0 +1,47 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node (на всякий случай)
+node_modules/
+
+# Docker
+*.log
+*.tmp
+
+# Terraform (чтобы больше не ловить .terraform ~гигабайты)
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Локальные конфиги
+.env
+*.auto.tfvars
+backend.tf
+
+# Твои учебные папки, которые не должны попадать в git
+lesson-5-6/
