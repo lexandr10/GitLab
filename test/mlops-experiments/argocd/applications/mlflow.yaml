@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mlflow
+  namespace: infra-tools
+spec:
+  project: default
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    hart: mlflow
+    targetRevision: "*"
+    helm:
+      values: |
+        backendStore:
+          databaseConnectionString: postgresql://mlflow:mlflow123@postgresql.storage.svc.cluster.local:5432/mlflow
+        defaultArtifactRoot: s3://mlflow-artifacts
+        artifactRoot:
+          s3:
+            bucket: mlflow-artifacts
+            accessKey: admin
+            secretKey: admin123
+            endpoint: http://minio.storage.svc.cluster.local:9000
+        service:
+          type: ClusterIP
+          port: 5000
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: application
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true  

@@ -1,0 +1,27 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Python/IDE
+.venv/
+__pycache__/
+.idea/
+*.iml
+
+# Локальные backend-конфиги
+backend.tf
+*.auto.tfvars
+
+lesson-5-6/eks/.terraform/
+lesson-5-6/.terraform/
+
+best_model/
+__pycache__/
+mlruns/
